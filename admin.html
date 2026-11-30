@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio Manager</title>
   <style>
     body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; }
@@ -14,22 +15,22 @@
 <body>
   <h2>Portfolio Content Manager</h2>
 
-  <label>GitHub Personal Access Token</label>
+  <label for="token">GitHub Personal Access Token</label>
   <input type="password" id="token" placeholder="github_pat_...">
 
-  <label>Project Title</label>
+  <label for="title">Project Title</label>
   <input type="text" id="title" placeholder="Project Name">
 
-  <label>Role</label>
+  <label for="role">Role</label>
   <input type="text" id="role" placeholder="Technical Artist">
 
-  <label>Tags (comma-separated)</label>
+  <label for="tags">Tags (comma-separated)</label>
   <input type="text" id="tags" placeholder="Blender, Python, Shaders">
 
-  <label>Description</label>
+  <label for="desc">Description</label>
   <textarea id="desc" rows="4"></textarea>
 
-  <button onclick="publishProject()">Commit & Publish</button>
+  <button type="button" onclick="publishProject()">Commit &amp; Publish</button>
   <p id="status"></p>
 
   <script>
@@ -39,10 +40,20 @@
 
     async function publishProject() {
       const token = document.getElementById("token").value.trim();
+      const title = document.getElementById("title").value.trim();
+      const role = document.getElementById("role").value.trim();
+      const tagsRaw = document.getElementById("tags").value;
+      const desc = document.getElementById("desc").value.trim();
       const status = document.getElementById("status");
 
       if (!token) {
         status.textContent = "Error: Personal Access Token is required.";
+        status.style.color = "red";
+        return;
+      }
+
+      if (!title) {
+        status.textContent = "Error: Project Title is required.";
         status.style.color = "red";
         return;
       }
@@ -67,22 +78,31 @@
         if (getRes.ok) {
           const fileData = await getRes.json();
           sha = fileData.sha;
-          projects = JSON.parse(decodeURIComponent(escape(atob(fileData.content))));
+          const cleanBase64 = fileData.content.replace(/\s/g, "");
+          projects = JSON.parse(decodeURIComponent(escape(atob(cleanBase64))));
         }
 
-        // Step 2: Append the new project
+        // Step 2: Prepend the new project
         const newProject = {
-          id: document.getElementById("title").value.toLowerCase().replace(/\s+/g, "-"),
-          title: document.getElementById("title").value,
-          role: document.getElementById("role").value,
-          tags: document.getElementById("tags").value.split(",").map(t => t.trim()).filter(Boolean),
-          description: document.getElementById("desc").value
+          id: title.toLowerCase().replace(/\s+/g, "-"),
+          title: title,
+          role: role,
+          tags: tagsRaw.split(",").map(t => t.trim()).filter(Boolean),
+          description: desc
         };
 
         projects.unshift(newProject);
 
         // Step 3: Base64 encode and commit back to repository
         const updatedContent = btoa(unescape(encodeURIComponent(JSON.stringify(projects, null, 2))));
+
+        const payload = {
+          message: `Add project: ${newProject.title}`,
+          content: updatedContent
+        };
+        if (sha) {
+          payload.sha = sha;
+        }
 
         const putRes = await fetch(url, {
           method: "PUT",
@@ -91,11 +111,7 @@
             "Accept": "application/vnd.github+json",
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({
-            message: `Add project: ${newProject.title}`,
-            content: updatedContent,
-            sha: sha
-          })
+          body: JSON.stringify(payload)
         });
 
         if (putRes.ok) {

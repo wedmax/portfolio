@@ -4,69 +4,71 @@
   --surface-tertiary: #374151;   /* Hover / subtle borders */
   --action-primary: #4f46e5;     /* Main accent (text, links, buttons) */
   --action-secondary: #29267b;   /* Deep accent / gradients / hover */
+
+  /* RGB channels for Tailwind opacity modifiers (e.g. bg-gray-950/80) */
+  --surface-primary-rgb: 3 7 18;
+  --surface-secondary-rgb: 31 41 55;
+  --surface-tertiary-rgb: 55 65 81;
+  --action-primary-rgb: 79 70 229;
+  --action-secondary-rgb: 41 38 123;
 }
 
 /* Apply the Inter font family */
 body {
-    font-family: 'Inter', sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 /* Simple scrollbar styling for a more modern feel */
 ::-webkit-scrollbar {
-    width: 8px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--surface-primary);
-    /* bg-gray-950 */
+  background: var(--surface-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--surface-secondary);
-    /* bg-gray-700 */
-    border-radius: 4px;
+  background: var(--surface-secondary);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--surface-tertiary);
-    /* bg-gray-600 */
+  background: var(--surface-tertiary);
 }
 
 /* Custom Cursor Styles */
 #cursor-dot {
-    position: fixed;
-    width: 8px;
-    height: 8px;
-    background-color: var(--action-primary);
-    /* indigo-400 */
-    border-radius: 9999px;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.1s ease-out;
-    top: 0;
-    left: 0;
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background-color: var(--action-primary);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+  top: 0;
+  left: 0;
 }
 
 #cursor-trail {
-    position: fixed;
-    width: 32px;
-    height: 32px;
-    background-color: var(--action-primary);
-    /* indigo-400 with 20% opacity */
-    opacity: 0.2;
-    border-radius: 9999px;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: transform 0.2s ease-out, width 0.3s, height 0.3s;
-    top: 0;
-    left: 0;
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  background-color: var(--action-primary);
+  opacity: 0.2;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease-out, width 0.3s, height 0.3s;
+  top: 0;
+  left: 0;
 }
 
 /* Hover state for cursor */
 body.cursor-hover #cursor-trail {
-    width: 48px;
-    height: 48px;
-    opacity: 0.3;
+  width: 48px;
+  height: 48px;
+  opacity: 0.3;
 }
