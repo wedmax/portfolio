@@ -1,8 +1,9 @@
 :root {
-    --surface-primary: #030712;
-    --surface-secondary: #374151;
-    --surface-tertiary: #4B5563;
-    --action-primary: #818cf8;
+  --surface-primary: #030712;    /* Main background */
+  --surface-secondary: #1f2937;  /* Card & button base */
+  --surface-tertiary: #374151;   /* Hover / subtle borders */
+  --action-primary: #4f46e5;     /* Main accent (text, links, buttons) */
+  --action-secondary: #29267b;   /* Deep accent / gradients / hover */
 }
 
 /* Apply the Inter font family */
